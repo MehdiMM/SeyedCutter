@@ -1,4 +1,4 @@
-<img src="SeyedCutter/panel/assets/logo.gif" width="96" height="96" alt="SeyedCutter">
+<p align="center"><img src="SeyedCutter/panel/assets/logo.gif" width="96" height="96" alt="SeyedCutter"></p>
 
 # SeyedCutter
 
@@ -40,7 +40,7 @@ start_seconds,end_seconds,start_tc,end_tc,label
 
 Label 6 can look different with a custom palette. If Premiere cannot label a timeline clip directly, the script tries its source project item, which can affect other uses of that item.
 
-[Full documentation](SeyedCutter/README.md) · [Version 0.9.0](https://github.com/MehdiMM/SeyedCutter/tree/seyedcutter-v0.9.0)
+[Full documentation](SeyedCutter/README.md) · [Download v1.0.0](https://github.com/MehdiMM/SeyedCutter/releases/latest) · [Changelog](CHANGELOG.md)
 
 <a id="fa"></a>
 <h2 dir="rtl">راهنمای فارسی</h2>
@@ -57,3 +57,9 @@ Label 6 can look different with a custom palette. If Premiere cannot label a tim
 <p><b>فناوری‌ها</b> — پنل بر پایهٔ Adobe CEP و با جاوااسکریپت، HTML و CSS ساخته شده است. اسکریپت ExtendScript با استفاده از رابط QE پریمیر برش‌ها را انجام می‌دهد. برنامهٔ نصب با پایتون نوشته شده است.</p>
 <p>اگر رنگ‌های پیش‌فرض پریمیر را تغییر داده باشید، ممکن است برچسب شمارهٔ ۶ قرمز نباشد. اگر پریمیر نتواند برچسب را مستقیماً روی کلیپ اعمال کند، افزونه تلاش می‌کند رنگ فایل منبع را در پنل پروژه تغییر دهد. این تغییر ممکن است روی کلیپ‌های دیگری که از همان منبع استفاده می‌کنند هم اثر بگذارد.</p>
 </div>
+
+## Updates
+
+In v1.0.0 and later, click **Check for updates** below the panel controls. Only a manual check contacts GitHub. Review the release notes, finish active jobs, then click **Install** and restart Premiere. Use a writable per-user Adobe CEP extensions folder with the original folder name. The previous installation remains in a backup folder beside extensions.
+
+Release maintainers should publish a stable vX.Y.Z tag with a matching manifest and a ZIP named SeyedCutter-X.Y.Z.zip containing the complete SeyedCutter folder. GitHub must report the asset SHA-256 digest.
