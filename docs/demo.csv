@@ -1,0 +1,4 @@
+start_seconds,end_seconds,start_tc,end_tc,label
+4,8,00:00:04,00:00:08,Intro
+13,19,00:00:13,00:00:19,Interview
+24,27,00:00:24,00:00:27,Outro

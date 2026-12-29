@@ -1,27 +1,57 @@
 # SeyedCutter
 
-![SeyedCutter logo](SeyedCutter/panel/assets/logo.webp)
+A **Premiere Pro extension** that turns a CSV cut list into timeline edits. It cuts all tracks at each start and end time, then selects the clips inside those ranges and labels them red. Nothing is deleted, moved or reordered.
 
-Premiere Pro CEP panel extension - **CSV cutter, Cut and Select** - cut only + paint RED, nothing removed.
+<p dir="rtl" lang="fa">افزونهٔ <b>SeyedCutter</b> برای ادوبی پریمیر پرو، بازه‌های زمانی را از فایل CSV می‌خواند و همهٔ ترک‌ها را در ابتدا و انتهای هر بازه برش می‌زند. سپس کلیپ‌های داخل بازه‌ها را انتخاب می‌کند و به آن‌ها برچسب قرمز می‌زند. هیچ کلیپی حذف یا جابه‌جا نمی‌شود. <a href="#fa">راهنمای فارسی</a></p>
 
-This repo currently contains only **SeyedCutter**. Full docs live in [`SeyedCutter/`](SeyedCutter/).
+![Illustrated timeline showing three CSV ranges, six cuts and red labels on both video and audio tracks](docs/workflow.gif)
 
-## What it does
+The animation illustrates [demo.csv](docs/demo.csv) on a 30-second sequence. The screenshots below show the actual panel rendered in Chrome, before and after loading the same file.
 
-- Load a CSV cut-list (`start_seconds,end_seconds,start_tc,end_tc,label`)
-- Preview ranges
-- Razor the active sequence at every in/out boundary (Ctrl+Shift+K equivalent)
-- Paint those range clips RED (`setColorLabel(6)`)
-- Nothing is deleted, moved, or reordered. No key required.
-
-See [`SeyedCutter/README.md`](SeyedCutter/README.md) for full usage, file map, and requirements.
+| Choose a CSV | Preview the ranges |
+| --- | --- |
+| ![SeyedCutter panel with the CSV format expanded](docs/ready.png) | ![Preview of Intro, Interview and Outro with start and end times](docs/preview.png) |
 
 ## Quick start
 
-1. See [`SeyedCutter/HELP.md`](SeyedCutter/HELP.md) for install paths (Mac + Windows)
-2. Restart Premiere → `Window > Extensions > SeyedCutter`
-3. Focus your sequence → choose CSV → Preview → **Cut sequence + Paint RED**
+1. Follow the [Windows and macOS installation guide](SeyedCutter/HELP.md), then restart Premiere Pro.
+2. Open **Window → Extensions → SeyedCutter** and activate your sequence. For a first run, try a duplicate sequence.
+3. Choose a CSV and click **Preview**. Check the ranges before applying the cuts.
+4. Click **Cut sequence (Ctrl+Shift+K) + Paint RED**. Check the panel status for any failed cuts.
 
-## Version
+The first two columns give start and end times in **seconds**. The panel ignores the timecode columns and uses the optional fifth column as a display label.
 
-- `SeyedCutter 0.9.0` - tags `seyedcutter-v0.9`, `seyedcutter-v0.9.0`
+~~~csv
+start_seconds,end_seconds,start_tc,end_tc,label
+4,8,00:00:04,00:00:08,Intro
+13,19,00:00:13,00:00:19,Interview
+24,27,00:00:24,00:00:27,Outro
+~~~
+
+## How it works
+
+| Component | Technology | Role |
+| --- | --- | --- |
+| [Panel](SeyedCutter/panel/panel.html) | Adobe CEP, HTML, CSS, JavaScript | Reads the CSV and previews the ranges. |
+| [Premiere script](SeyedCutter/panel/jsx/host.jsx) | ExtendScript (JSX), Premiere Pro QE API | Cuts the active sequence, selects clips and applies color label 6. |
+| [Installer](SeyedCutter/installer.py) | Python, Windows batch, macOS shell | Installs the extension on Windows and macOS. |
+
+Label 6 can look different with a custom palette. If Premiere cannot label a timeline clip directly, the script tries its source project item, which can affect other uses of that item.
+
+[Full documentation](SeyedCutter/README.md) · [Version 0.9.0](https://github.com/MehdiMM/SeyedCutter/tree/seyedcutter-v0.9.0)
+
+<a id="fa"></a>
+<h2 dir="rtl">راهنمای فارسی</h2>
+
+<div dir="rtl" lang="fa">
+<p>در تصویر متحرک بالا، سه بازه روی یک سکانس ۳۰ ثانیه‌ای نمایش داده شده‌اند. افزونه در شش نقطه برش می‌زند و طول سکانس تغییری نمی‌کند. این تصویر شبیه‌سازی تایم‌لاین است. دو تصویر ثابت، پنل واقعی افزونه را در مرورگر کروم نشان می‌دهند.</p>
+<ol>
+<li>طبق <a href="SeyedCutter/HELP.md">راهنمای نصب ویندوز و مک</a> افزونه را نصب کنید و پریمیر را دوباره باز کنید.</li>
+<li>از مسیر <b dir="ltr">Window → Extensions → SeyedCutter</b> پنل را باز کنید و سکانس موردنظر را فعال کنید. برای بار اول بهتر است روی یک کپی از سکانس کار کنید.</li>
+<li>فایل CSV را انتخاب کنید و روی <b>Preview</b> بزنید تا بازه‌ها را بررسی کنید. برای آزمایش می‌توانید از <a href="docs/demo.csv">فایل نمونه</a> استفاده کنید.</li>
+<li>برای اعمال برش‌ها و برچسب‌های قرمز، روی دکمهٔ <b dir="ltr">Cut sequence (Ctrl+Shift+K) + Paint RED</b> بزنید. نتیجه را در پایین پنل بررسی کنید.</li>
+</ol>
+<p><b>ساختار فایل</b> — دو ستون اول، زمان شروع و پایان هر بازه را بر حسب ثانیه مشخص می‌کنند. افزونه دو ستون تایم‌کد را نادیده می‌گیرد. در ستون پنجم می‌توانید برای هر بازه نامی بنویسید تا در پیش‌نمایش نمایش داده شود.</p>
+<p><b>فناوری‌ها</b> — پنل بر پایهٔ Adobe CEP و با جاوااسکریپت، HTML و CSS ساخته شده است. اسکریپت ExtendScript با استفاده از رابط QE پریمیر برش‌ها را انجام می‌دهد. برنامهٔ نصب با پایتون نوشته شده است.</p>
+<p>اگر رنگ‌های پیش‌فرض پریمیر را تغییر داده باشید، ممکن است برچسب شمارهٔ ۶ قرمز نباشد. اگر پریمیر نتواند برچسب را مستقیماً روی کلیپ اعمال کند، افزونه تلاش می‌کند رنگ فایل منبع را در پنل پروژه تغییر دهد. این تغییر ممکن است روی کلیپ‌های دیگری که از همان منبع استفاده می‌کنند هم اثر بگذارد.</p>
+</div>
