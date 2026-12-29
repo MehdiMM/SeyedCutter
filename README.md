@@ -1,4 +1,4 @@
-<p align="center"><img src="SeyedCutter/panel/assets/logo.gif" width="96" height="96" alt="SeyedCutter"></p>
+<p align="center"><img src="SeyedCutter/panel/assets/logo.gif" width="192" height="192" alt="SeyedCutter"></p>
 
 # SeyedCutter
 
