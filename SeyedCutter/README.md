@@ -1,6 +1,6 @@
 # SeyedCutter
 
-![SeyedCutter logo](panel/assets/logo.webp)
+<img src="panel/assets/logo.gif" width="96" height="96" alt="SeyedCutter">
 
 Premiere Pro CEP panel extension - **CSV cutter, Cut and Select** - cut only + paint RED, nothing removed.
 
@@ -15,9 +15,9 @@ You give SeyedCutter a CSV cut-list with time ranges. It:
    ```
    Only `start_seconds`, `end_seconds`, and `label` are used. `label` may contain commas.
 
-2. **Preview** - shows how many ranges were parsed and lists them (`1. 62s -> 65s : Opening`).
+2. **Preview** - automatically shows a table of ranges, a timeline scaled to the last CSV endpoint, and the number of distinct cut points.
 
-3. **Cut sequence (Ctrl+Shift+K equivalent) + Paint RED:**
+3. **Cut sequence + Paint RED:**
    - Selects ALL clips in the active sequence
    - Cuts the whole timeline at every unique start/end boundary using `qe.project.getActiveSequence().razor()` with fallbacks:
      - `Time` object from ticks (`seconds * 254016000`)
@@ -37,7 +37,7 @@ You give SeyedCutter a CSV cut-list with time ranges. It:
 
 - `CSXS/manifest.xml` - CEP registration: `com.seyed.cutter.panel`, Menu `SeyedCutter`, PPRO `[9.0,99.9]`
 - `panel/panel.html` + `panel/panel.css` - UI
-- `panel/assets/logo.webp` (+ `logo.png`) - extension logo
+- `panel/assets/logo.gif` (animated), `logo.png` (reduced motion), and `logo.webp` - extension logo
 - `panel/js/main.js` - CSV parse, builds `start|end|label` payload, calls `seyedCutFromCSVText()` via CEP
 - `panel/jsx/host.jsx` - ExtendScript: `seyedCutFromCSVText()`, `seyedRazorAt()`, `seyedSelectAll()`, `seyedDeselectAll()`, `seyedTrySetRed()`
 - `panel/js/CSInterface.js` - minimal CEP `evalScript` bridge
@@ -56,7 +56,7 @@ You give SeyedCutter a CSV cut-list with time ranges. It:
 1. Install (see `HELP.md`)
 2. Restart Premiere → `Window > Extensions > SeyedCutter`
 3. Click in Timeline on your sequence
-4. Choose CSV → Preview → **Cut sequence + Paint RED**
+4. Browse → check the automatic preview → **Cut sequence + Paint RED**
 5. Check status box in panel + Events panel in Premiere
 
 ## Install locations

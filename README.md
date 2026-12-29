@@ -1,3 +1,5 @@
+<img src="SeyedCutter/panel/assets/logo.gif" width="96" height="96" alt="SeyedCutter">
+
 # SeyedCutter
 
 A **Premiere Pro extension** that turns a CSV cut list into timeline edits. It cuts all tracks at each start and end time, then selects the clips inside those ranges and labels them red. Nothing is deleted, moved or reordered.
@@ -10,14 +12,14 @@ The animation illustrates [demo.csv](docs/demo.csv) on a 30-second sequence. The
 
 | Choose a CSV | Preview the ranges |
 | --- | --- |
-| ![SeyedCutter panel with the CSV format expanded](docs/ready.png) | ![Preview of Intro, Interview and Outro with start and end times](docs/preview.png) |
+| ![SeyedCutter ready to load a CSV](docs/ready.png) | ![Preview of Intro, Interview and Outro with start and end times](docs/preview.png) |
 
 ## Quick start
 
 1. Follow the [Windows and macOS installation guide](SeyedCutter/HELP.md), then restart Premiere Pro.
 2. Open **Window → Extensions → SeyedCutter** and activate your sequence. For a first run, try a duplicate sequence.
-3. Choose a CSV and click **Preview**. Check the ranges before applying the cuts.
-4. Click **Cut sequence (Ctrl+Shift+K) + Paint RED**. Check the panel status for any failed cuts.
+3. Click **Browse** and choose a CSV. The preview updates automatically. Check the ranges and the number of cut points.
+4. Click **Cut sequence + Paint RED**. Check the panel status for any failed cuts.
 
 The first two columns give start and end times in **seconds**. The panel ignores the timecode columns and uses the optional fifth column as a display label.
 
@@ -48,8 +50,8 @@ Label 6 can look different with a custom palette. If Premiere cannot label a tim
 <ol>
 <li>طبق <a href="SeyedCutter/HELP.md">راهنمای نصب ویندوز و مک</a> افزونه را نصب کنید و پریمیر را دوباره باز کنید.</li>
 <li>از مسیر <b dir="ltr">Window → Extensions → SeyedCutter</b> پنل را باز کنید و سکانس موردنظر را فعال کنید. برای بار اول بهتر است روی یک کپی از سکانس کار کنید.</li>
-<li>فایل CSV را انتخاب کنید و روی <b>Preview</b> بزنید تا بازه‌ها را بررسی کنید. برای آزمایش می‌توانید از <a href="docs/demo.csv">فایل نمونه</a> استفاده کنید.</li>
-<li>برای اعمال برش‌ها و برچسب‌های قرمز، روی دکمهٔ <b dir="ltr">Cut sequence (Ctrl+Shift+K) + Paint RED</b> بزنید. نتیجه را در پایین پنل بررسی کنید.</li>
+<li>با دکمهٔ <b>Browse</b> فایل CSV را انتخاب کنید. پیش‌نمایش به‌صورت خودکار نمایش داده می‌شود. بازه‌ها و تعداد نقاط برش را بررسی کنید. برای آزمایش می‌توانید از <a href="docs/demo.csv">فایل نمونه</a> استفاده کنید.</li>
+<li>برای اعمال برش‌ها و برچسب‌های قرمز، روی دکمهٔ <b dir="ltr">Cut sequence + Paint RED</b> بزنید. نتیجه را در پایین پنل بررسی کنید.</li>
 </ol>
 <p><b>ساختار فایل</b> — دو ستون اول، زمان شروع و پایان هر بازه را بر حسب ثانیه مشخص می‌کنند. افزونه دو ستون تایم‌کد را نادیده می‌گیرد. در ستون پنجم می‌توانید برای هر بازه نامی بنویسید تا در پیش‌نمایش نمایش داده شود.</p>
 <p><b>فناوری‌ها</b> — پنل بر پایهٔ Adobe CEP و با جاوااسکریپت، HTML و CSS ساخته شده است. اسکریپت ExtendScript با استفاده از رابط QE پریمیر برش‌ها را انجام می‌دهد. برنامهٔ نصب با پایتون نوشته شده است.</p>

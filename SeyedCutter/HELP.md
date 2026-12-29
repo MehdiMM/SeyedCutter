@@ -134,7 +134,7 @@ python3 installer.py
 - In Premiere: `Window > Extensions` shows `SeyedCutter`
 - Panel shows: `Ready. Open a sequence in Premiere first.`
 - Click inside Timeline on your sequence before cutting
-- Load CSV → Preview shows `Loaded xxx.csv : N ranges.`
+- Choose a CSV with Browse. The preview automatically lists valid ranges and counts unique cut points.
 
 ## 5. Example CSV
 
@@ -153,7 +153,7 @@ start_seconds,end_seconds,start_tc,end_tc
 624,660,00:10:24,00:11:00
 ```
 
-Use it to test: choose this file in the panel → Preview (should show 35 ranges) → Cut sequence + Paint RED.
+Use it to test: choose this file in the panel → check that the preview shows 35 ranges → Cut sequence + Paint RED.
 
 Tip: you can give this example CSV to whatever AI you are using, and ask it to return your own cut list in the same format.
 
